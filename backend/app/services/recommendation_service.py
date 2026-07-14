@@ -186,17 +186,28 @@ def get_personalized_recommendations(
         0
     )
 
-    recommendations = [
-        RecommendationItem(
+    if emergency_shortfall > 0:
+        emergency_fund_recommendation = RecommendationItem(
             product_type="Emergency Fund",
-            product_name="Emergency Fund Buffer",
+            product_name="Emergency Fund Shortfall",
             suggested_amount=round(emergency_shortfall, 2),
             amount_frequency="One-time",
             risk_level="Very Low",
-            reason="Before investing, the customer should keep enough money aside for emergencies.",
-            next_action="Maintain the recommended emergency fund before increasing investment exposure."
+            reason="The customer needs to build emergency savings before investing more.",
+            next_action="Keep this amount liquid so it is available during emergencies."
         )
-    ]
+    else:
+        emergency_fund_recommendation = RecommendationItem(
+            product_type="Emergency Fund",
+            product_name="Emergency Fund Covered",
+            suggested_amount=round(profile.emergency_fund_required, 2),
+            amount_frequency="One-time",
+            risk_level="Very Low",
+            reason="The recommended emergency fund is already covered.",
+            next_action="Keep this emergency fund liquid and invest only the surplus."
+        )
+
+    recommendations = [emergency_fund_recommendation]
 
     if risk_profile.risk_category == "Conservative":
         fd_amount = round(profile.idle_balance * 0.7, 2)
