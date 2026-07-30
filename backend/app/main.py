@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.schemas.financial_health import FinancialHealthResponse
+from app.services.financial_health_service import get_financial_health_score
 from app.schemas.risk import RiskProfileRequest, RiskProfileResponse
 from app.services.risk_service import create_risk_profile
 from app.schemas.recommendation import (
@@ -47,6 +49,11 @@ def health_check():
 @app.get("/customer/profile", response_model=CustomerProfile)
 def customer_profile():
     return get_customer_profile()
+
+
+@app.get("/financial-health", response_model=FinancialHealthResponse)
+def financial_health():
+    return get_financial_health_score()
 
 
 @app.get("/recommendations", response_model=RecommendationResponse)

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import "./App.css"
+import FinancialHealthSection from "./FinancialHealthSection"
 import RiskProfileForm from "./RiskProfileForm"
 
 const API_URL = "http://127.0.0.1:8000/customer/profile"
@@ -104,6 +105,8 @@ function Dashboard({ customer }) {
           />
         ))}
       </section>
+
+      <FinancialHealthSection />
 
       <RiskProfileForm />
     </main>
